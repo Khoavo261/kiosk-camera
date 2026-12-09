@@ -1,0 +1,83 @@
+menu "Kiosk diem danh"
+
+    config KIOSK_DEVICE_ID
+        string "Device ID"
+        default "KIOSK-HL-01"
+
+    config KIOSK_SERVER_URL
+        string "Dia chi AI Server (khong co / o cuoi)"
+        default "http://192.168.1.202:8000"
+
+    config KIOSK_HEARTBEAT_INTERVAL_S
+        int "Chu ky Heartbeat (giay)"
+        default 30
+
+    config KIOSK_HEARTBEAT_USE_GET
+        bool "Gui Heartbeat bang GET (mac dinh POST)"
+        default n
+
+    config KIOSK_RECOGNIZE_INTERVAL_MS
+        int "Nghi giua 2 lan gui anh nhan dien (ms)"
+        default 100
+
+    config KIOSK_AFTER_MATCH_DELAY_MS
+        int "Nghi sau khi diem danh thanh cong (ms)"
+        default 2500
+
+    config KIOSK_JPEG_QUALITY
+        int "Chat luong JPEG (1-100)"
+        range 1 100
+        default 80
+
+    menu "Wi-Fi du phong (ESP32-C6)"
+        config KIOSK_WIFI_DEFAULT_SSID
+            string "SSID mac dinh (khi NVS chua co)"
+            default "Mangbimat"
+        config KIOSK_WIFI_DEFAULT_PASSWORD
+            string "Mat khau mac dinh"
+            default ""
+    endmenu
+
+    menu "Chan phan cung"
+        config KIOSK_I2C_SCL_GPIO
+            int "I2C0 SCL (camera + ES8311)"
+            default 8
+        config KIOSK_I2C_SDA_GPIO
+            int "I2C0 SDA (camera + ES8311)"
+            default 7
+
+        config KIOSK_ETH_MDC_GPIO
+            int "Ethernet MDC"
+            default 31
+        config KIOSK_ETH_MDIO_GPIO
+            int "Ethernet MDIO"
+            default 52
+        config KIOSK_ETH_PHY_RST_GPIO
+            int "Ethernet PHY reset (-1 neu khong co)"
+            default 51
+        config KIOSK_ETH_PHY_ADDR
+            int "Ethernet PHY address"
+            default 1
+
+        config KIOSK_I2S_MCLK_GPIO
+            int "I2S MCLK -> ES8311"
+            default 13
+        config KIOSK_I2S_BCLK_GPIO
+            int "I2S BCLK -> ES8311"
+            default 12
+        config KIOSK_I2S_WS_GPIO
+            int "I2S WS/LRCK -> ES8311"
+            default 10
+        config KIOSK_I2S_DOUT_GPIO
+            int "I2S DOUT (ESP -> ES8311 DSDIN)"
+            default 9
+        config KIOSK_PA_GPIO
+            int "Chan bat ampli NS4150"
+            default 11
+        config KIOSK_VOLUME
+            int "Am luong loa (0-100)"
+            range 0 100
+            default 80
+    endmenu
+
+endmenu

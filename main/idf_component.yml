@@ -1,0 +1,17 @@
+﻿dependencies:
+  idf: ">=5.4"
+
+  # Camera MIPI-CSI (OV5647) + ISP + HW JPEG encoder dang V4L2
+  espressif/esp_video: "^2.4.0"
+
+  # Wi-Fi tren ESP32-P4 thong qua co-processor ESP32-C6
+  espressif/esp_wifi_remote: "*"
+  # Co-processor tren bo dang chay esp-hosted 2.3.2 -> giu host cung major 2.x
+  # (firmware cu dung host 3.1.0 nen bao loi "major version mismatch")
+  espressif/esp_hosted: "^2.3.0"
+
+  # IDF 6.x da tach cJSON ra khoi IDF
+  espressif/cjson:
+    version: "*"
+    rules:
+      - if: "idf_version >=6.0"

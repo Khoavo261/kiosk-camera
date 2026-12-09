@@ -1,0 +1,22 @@
+# ESP-IDF build output
+build/
+managed_components/
+
+# Cau hinh cuc bo - CHUA MAT KHAU WI-FI, khong bao gio commit
+sdkconfig
+sdkconfig.old
+
+# Ban sao luu flash goc (chua firmware cu co mat khau Wi-Fi)
+backup/
+
+# Anh camera tu server gia lap
+tools/captures/
+
+# Log
+*.log
+
+# Python / editor
+__pycache__/
+*.pyc
+.vscode/
+.idea/
